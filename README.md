@@ -1,5 +1,8 @@
 # mcp-authz-proxy
 
+[![CI](https://github.com/AT1URI/Mcp-Authz-Proxy/actions/workflows/ci.yml/badge.svg)](https://github.com/AT1URI/Mcp-Authz-Proxy/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Scoped tool access. Separate credentials. Auditable execution.**
 
 A Go authorization gateway for MCP tools. It validates access tokens, intersects
