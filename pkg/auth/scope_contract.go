@@ -12,14 +12,14 @@ import (
 )
 
 var (
-	ErrInvalidScopeFormat   = errors.New("scope does not conform to 'mcp:<server>:<tool>:<action>' or wildcard format")
-	ErrScopeLengthExceeded  = errors.New("scope string exceeds maximum length limit of 128 characters")
-	ErrInvalidSubject       = errors.New("subject must be a valid non-empty identifier")
-	ErrEmptyScopeList       = errors.New("allowed scopes list cannot be empty")
-	ErrDuplicateScope       = errors.New("duplicate scope detected in specification")
-	ErrScopeCapacityExceed  = errors.New("allowed scopes count exceeds maximum ceiling of 100")
+	ErrInvalidScopeFormat    = errors.New("scope does not conform to 'mcp:<server>:<tool>:<action>' or wildcard format")
+	ErrScopeLengthExceeded   = errors.New("scope string exceeds maximum length limit of 128 characters")
+	ErrInvalidSubject        = errors.New("subject must be a valid non-empty identifier")
+	ErrEmptyScopeList        = errors.New("allowed scopes list cannot be empty")
+	ErrDuplicateScope        = errors.New("duplicate scope detected in specification")
+	ErrScopeCapacityExceed   = errors.New("allowed scopes count exceeds maximum ceiling of 100")
 	ErrScopeExplicitlyDenied = errors.New("tool invocation scope is explicitly denied by RBAC policy")
-	ErrScopeNotGranted      = errors.New("tool invocation scope is not authorized by subject policy")
+	ErrScopeNotGranted       = errors.New("tool invocation scope is not authorized by subject policy")
 )
 
 var (
@@ -46,11 +46,11 @@ type ScopeContractPolicy struct {
 
 // ValidatedPolicyManifest contains validated RBAC policy specifications and cryptographic digest.
 type ValidatedPolicyManifest struct {
-	Subject          string
-	Roles            []string
-	AllowedScopes    []ValidatedScope
-	DeniedScopes     []ValidatedScope
-	CanonicalDigest  string
+	Subject         string
+	Roles           []string
+	AllowedScopes   []ValidatedScope
+	DeniedScopes    []ValidatedScope
+	CanonicalDigest string
 }
 
 // ValidateAndParseScope parses and validates a scope string against formal ingress invariants.

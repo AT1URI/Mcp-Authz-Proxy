@@ -10,8 +10,8 @@ import (
 )
 
 var (
-	ErrKeyNotFound   = errors.New("jwks: key id not found")
-	ErrCacheClosed   = errors.New("jwks: cache has been closed")
+	ErrKeyNotFound    = errors.New("jwks: key id not found")
+	ErrCacheClosed    = errors.New("jwks: cache has been closed")
 	ErrCooldownActive = errors.New("jwks: refresh cooldown active")
 )
 
@@ -20,10 +20,10 @@ type KeyFetcher func(ctx context.Context) (map[string]crypto.PublicKey, error)
 
 // JWKSCacheConfig holds configuration parameters for the rotary cache.
 type JWKSCacheConfig struct {
-	TTL              time.Duration
-	RefreshInterval  time.Duration
+	TTL                time.Duration
+	RefreshInterval    time.Duration
 	MinRefreshInterval time.Duration // Cooldown between on-demand refreshes
-	GracePeriod      time.Duration // Time to serve expired keys if IdP is down
+	GracePeriod        time.Duration // Time to serve expired keys if IdP is down
 }
 
 func DefaultJWKSCacheConfig() JWKSCacheConfig {

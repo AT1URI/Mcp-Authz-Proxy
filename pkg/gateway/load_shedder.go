@@ -45,18 +45,18 @@ var (
 
 // LoadShedderConfig configures thresholds for the adaptive load shedder.
 type LoadShedderConfig struct {
-	MaxCapacity          int
-	LowPriorityLimit     int
+	MaxCapacity           int
+	LowPriorityLimit      int
 	StandardPriorityLimit int
-	LatencyThreshold     time.Duration
+	LatencyThreshold      time.Duration
 }
 
 // DefaultLoadShedderConfig provides production-tuned baseline parameters.
 func DefaultLoadShedderConfig() LoadShedderConfig {
 	return LoadShedderConfig{
 		MaxCapacity:           1000,
-		LowPriorityLimit:      750,  // 75% capacity
-		StandardPriorityLimit: 950,  // 95% capacity
+		LowPriorityLimit:      750, // 75% capacity
+		StandardPriorityLimit: 950, // 95% capacity
 		LatencyThreshold:      200 * time.Millisecond,
 	}
 }

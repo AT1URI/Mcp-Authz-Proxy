@@ -13,19 +13,19 @@ import (
 
 // BenchmarkMetrics holds computed statistical metrics for benchmark executions.
 type BenchmarkMetrics struct {
-	Name           string
-	TotalOps       int
-	DurationSec    float64
-	ThroughputRPS  float64
-	P50Ms          float64
-	P90Ms          float64
-	P95Ms          float64
-	P99Ms          float64
-	MinMs          float64
-	MaxMs          float64
-	MeanMs         float64
-	StdDevMs       float64
-	ErrorCount     int
+	Name          string
+	TotalOps      int
+	DurationSec   float64
+	ThroughputRPS float64
+	P50Ms         float64
+	P90Ms         float64
+	P95Ms         float64
+	P99Ms         float64
+	MinMs         float64
+	MaxMs         float64
+	MeanMs        float64
+	StdDevMs      float64
+	ErrorCount    int
 }
 
 // TokenBenchmarkProfiler executes synthetic performance benchmarks on token validation and JWKS caching.
@@ -55,7 +55,7 @@ func CalculatePercentiles(durations []time.Duration) (p50, p90, p95, p99, min, m
 	sort.Float64s(floats)
 
 	percentile := func(p float64) float64 {
-		idx := int(math.Ceil((p / 100.0) * float64(n))) - 1
+		idx := int(math.Ceil((p/100.0)*float64(n))) - 1
 		if idx < 0 {
 			idx = 0
 		}

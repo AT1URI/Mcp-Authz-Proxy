@@ -19,18 +19,18 @@ const (
 )
 
 var (
-	ErrEmptyTokenID       = errors.New("token ID or hash cannot be empty")
-	ErrInvalidExpiry      = errors.New("token expiry must be in the future")
-	ErrAlreadyRevoked     = errors.New("token is already present in blacklist")
+	ErrEmptyTokenID   = errors.New("token ID or hash cannot be empty")
+	ErrInvalidExpiry  = errors.New("token expiry must be in the future")
+	ErrAlreadyRevoked = errors.New("token is already present in blacklist")
 )
 
 // RevocationRecord stores metadata about a blacklisted token.
 type RevocationRecord struct {
-	TokenHash   string           `json:"token_hash"`
-	Reason      RevocationReason `json:"reason"`
-	RevokedAt   time.Time        `json:"revoked_at"`
-	ExpiresAt   time.Time        `json:"expires_at"`
-	Metadata    map[string]string `json:"metadata,omitempty"`
+	TokenHash string            `json:"token_hash"`
+	Reason    RevocationReason  `json:"reason"`
+	RevokedAt time.Time         `json:"revoked_at"`
+	ExpiresAt time.Time         `json:"expires_at"`
+	Metadata  map[string]string `json:"metadata,omitempty"`
 }
 
 // TokenBlacklist manages thread-safe token revocation and TTL-based pruning.

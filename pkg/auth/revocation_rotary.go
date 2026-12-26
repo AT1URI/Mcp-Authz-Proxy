@@ -10,9 +10,9 @@ import (
 )
 
 var (
-	ErrRotaryEmptyToken   = errors.New("token identifier or payload cannot be empty")
-	ErrRotaryPastExpiry   = errors.New("token expiration timestamp must be in the future")
-	ErrRotaryDuplicate    = errors.New("token fingerprint is already registered in active rotary buckets")
+	ErrRotaryEmptyToken = errors.New("token identifier or payload cannot be empty")
+	ErrRotaryPastExpiry = errors.New("token expiration timestamp must be in the future")
+	ErrRotaryDuplicate  = errors.New("token fingerprint is already registered in active rotary buckets")
 )
 
 // RotaryEntry stores cryptographic fingerprint and revocation context for a token.

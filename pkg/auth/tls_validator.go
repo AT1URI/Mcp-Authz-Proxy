@@ -12,12 +12,12 @@ import (
 )
 
 var (
-	ErrNilCertificate       = errors.New("client certificate cannot be nil")
-	ErrCertificateExpired   = errors.New("client certificate is expired")
+	ErrNilCertificate         = errors.New("client certificate cannot be nil")
+	ErrCertificateExpired     = errors.New("client certificate is expired")
 	ErrCertificateNotYetValid = errors.New("client certificate is not yet valid")
-	ErrCertificateRevoked   = errors.New("client certificate fingerprint has been revoked")
-	ErrDisallowedSAN        = errors.New("certificate SAN or SPIFFE ID does not match allowed patterns")
-	ErrInvalidKeyUsage      = errors.New("certificate lacks required digital signature or key encipherment usage")
+	ErrCertificateRevoked     = errors.New("client certificate fingerprint has been revoked")
+	ErrDisallowedSAN          = errors.New("certificate SAN or SPIFFE ID does not match allowed patterns")
+	ErrInvalidKeyUsage        = errors.New("certificate lacks required digital signature or key encipherment usage")
 )
 
 // CertValidationStatus summarizes the validation evaluation of an X.509 client certificate.
@@ -35,11 +35,11 @@ type CertValidationStatus struct {
 
 // ClientCertValidator configures mTLS client certificate verification rules and revocation lists.
 type ClientCertValidator struct {
-	mu                sync.RWMutex
-	allowedDomains    []string
+	mu                    sync.RWMutex
+	allowedDomains        []string
 	allowedSpiffePrefixes []string
-	revokedFingerprints map[string]string // sha256 -> reason
-	expiryWarningDays int
+	revokedFingerprints   map[string]string // sha256 -> reason
+	expiryWarningDays     int
 }
 
 // NewClientCertValidator creates a configured client certificate validator.
