@@ -45,6 +45,7 @@ func (id Identity) ScopeList() []string {
 	sort.Strings(list)
 	return list
 }
+
 type Verifier interface {
 	Verify(context.Context, string) (Identity, error)
 }

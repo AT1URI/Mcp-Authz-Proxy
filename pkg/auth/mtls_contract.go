@@ -11,7 +11,7 @@ import (
 var (
 	ErrMtlsMissingSAN         = errors.New("mtls: client certificate missing required SAN entries")
 	ErrMtlsInvalidSpiffeID    = errors.New("mtls: invalid SPIFFE ID format or trust domain mismatch")
-	ErrMtlsUnauthorizedNS    = errors.New("mtls: SPIFFE namespace not authorized")
+	ErrMtlsUnauthorizedNS     = errors.New("mtls: SPIFFE namespace not authorized")
 	ErrMtlsCertificateExpired = errors.New("mtls: client certificate is expired or not yet valid")
 	ErrMtlsWildcardDisallowed = errors.New("mtls: wildcard SAN entries are strictly forbidden")
 )

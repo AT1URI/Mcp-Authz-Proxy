@@ -346,7 +346,6 @@ func TestMetadataAndMethods(t *testing.T) {
 	}
 }
 
-
 func TestHealthzAndReadyz(t *testing.T) {
 	g, s, _ := fixture(t)
 

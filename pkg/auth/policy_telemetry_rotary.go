@@ -16,13 +16,13 @@ type PolicyEvalRecord struct {
 
 // PolicyTelemetrySummary aggregates authorization evaluation stats.
 type PolicyTelemetrySummary struct {
-	SampleCount   int
-	AllowCount    int
-	DenyCount     int
-	DenyRatePct   float64
-	P50LatencyUs  int64
-	P90LatencyUs  int64
-	P99LatencyUs  int64
+	SampleCount  int
+	AllowCount   int
+	DenyCount    int
+	DenyRatePct  float64
+	P50LatencyUs int64
+	P90LatencyUs int64
+	P99LatencyUs int64
 }
 
 // PolicyTelemetryRotary is a thread-safe ring buffer for authz policy decisions.

@@ -34,10 +34,10 @@ var (
 
 // CircuitBreakerConfig holds configuration parameters for the circuit breaker.
 type CircuitBreakerConfig struct {
-	MaxFailures      int           // Number of consecutive failures to trip circuit
-	BaseCooldown     time.Duration // Base duration to stay in Open state before probing
-	MaxCooldown      time.Duration // Maximum cooldown duration cap
-	CanaryPassCount  int           // Number of consecutive successes in Half-Open to recover to Closed
+	MaxFailures     int           // Number of consecutive failures to trip circuit
+	BaseCooldown    time.Duration // Base duration to stay in Open state before probing
+	MaxCooldown     time.Duration // Maximum cooldown duration cap
+	CanaryPassCount int           // Number of consecutive successes in Half-Open to recover to Closed
 }
 
 // CircuitBreakerMetrics captures telemetry counters for monitoring.

@@ -52,14 +52,14 @@ type auditEvent struct {
 
 // AuthAuditTelemetry tracks real-time authentication and denial statistics.
 type AuthAuditTelemetry struct {
-	mu             sync.RWMutex
-	config         AuthTelemetryConfig
-	totalRequests  int64
-	authorized     int64
-	denied         int64
-	denialReasons  map[DenialReason]int64
-	clientMetrics  map[string]*ClientAuthMetrics
-	eventsWindow   []auditEvent
+	mu            sync.RWMutex
+	config        AuthTelemetryConfig
+	totalRequests int64
+	authorized    int64
+	denied        int64
+	denialReasons map[DenialReason]int64
+	clientMetrics map[string]*ClientAuthMetrics
+	eventsWindow  []auditEvent
 }
 
 // NewAuthAuditTelemetry creates an initialized telemetry collector.
@@ -190,15 +190,15 @@ func (t *AuthAuditTelemetry) GetSummary() map[string]any {
 	}
 
 	return map[string]any{
-		"total_requests":         total,
-		"authorized_count":       t.authorized,
-		"denied_count":           denied,
-		"lifetime_failure_rate":  lifetimeFailureRate,
-		"window_total_requests":  windowTotal,
-		"window_failure_rate":    windowFailureRate,
-		"is_security_alert":      isAlerting,
-		"denial_reasons":         reasons,
-		"tracked_client_count":   len(t.clientMetrics),
+		"total_requests":        total,
+		"authorized_count":      t.authorized,
+		"denied_count":          denied,
+		"lifetime_failure_rate": lifetimeFailureRate,
+		"window_total_requests": windowTotal,
+		"window_failure_rate":   windowFailureRate,
+		"is_security_alert":     isAlerting,
+		"denial_reasons":        reasons,
+		"tracked_client_count":  len(t.clientMetrics),
 	}
 }
 

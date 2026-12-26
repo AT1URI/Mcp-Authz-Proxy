@@ -45,10 +45,10 @@ type TokenReplayIncidentRecord struct {
 
 // TokenReplaySentinelConfig configures Sentinel invariants and capacities.
 type TokenReplaySentinelConfig struct {
-	MaxEntries       int
-	MaxClockSkew     time.Duration
-	DefaultTTL       time.Duration
-	NowFunc          func() time.Time
+	MaxEntries   int
+	MaxClockSkew time.Duration
+	DefaultTTL   time.Duration
+	NowFunc      func() time.Time
 }
 
 // DefaultTokenReplaySentinelConfig provides production security defaults.

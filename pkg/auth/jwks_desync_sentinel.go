@@ -32,14 +32,14 @@ type JWKSDesyncSentinelConfig struct {
 
 // JWKSDesyncSentinel detects JWKS rotation desynchronization and executes bounded refresh.
 type JWKSDesyncSentinel struct {
-	mu                 sync.RWMutex
-	config             JWKSDesyncSentinelConfig
-	keys               map[string]JWKSKeyRecord
-	lastRefreshTime    time.Time
-	refreshCount       int
-	desyncEventsCount  int
-	quarantinedKids    map[string]time.Time
-	fetchKeysFunc      func(issuer string) (map[string]string, error)
+	mu                sync.RWMutex
+	config            JWKSDesyncSentinelConfig
+	keys              map[string]JWKSKeyRecord
+	lastRefreshTime   time.Time
+	refreshCount      int
+	desyncEventsCount int
+	quarantinedKids   map[string]time.Time
+	fetchKeysFunc     func(issuer string) (map[string]string, error)
 }
 
 // NewJWKSDesyncSentinel creates a new sentinel instance with the specified key fetcher.
@@ -149,13 +149,13 @@ func (s *JWKSDesyncSentinel) GetDesyncPostmortem(incidentID string) map[string]i
 	defer s.mu.RUnlock()
 
 	return map[string]interface{}{
-		"incident_id":        incidentID,
-		"status":             "RESOLVED",
-		"total_refreshes":    s.refreshCount,
-		"desync_events":      s.desyncEventsCount,
-		"cached_keys_count":  len(s.keys),
-		"quarantined_keys":   len(s.quarantinedKids),
-		"last_refresh_time":  s.lastRefreshTime.Format(time.RFC3339),
-		"root_cause":         "Fixed-TTL cache failed to track out-of-band IdP RSA key rotation events.",
+		"incident_id":       incidentID,
+		"status":            "RESOLVED",
+		"total_refreshes":   s.refreshCount,
+		"desync_events":     s.desyncEventsCount,
+		"cached_keys_count": len(s.keys),
+		"quarantined_keys":  len(s.quarantinedKids),
+		"last_refresh_time": s.lastRefreshTime.Format(time.RFC3339),
+		"root_cause":        "Fixed-TTL cache failed to track out-of-band IdP RSA key rotation events.",
 	}
 }

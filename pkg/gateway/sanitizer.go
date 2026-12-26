@@ -17,7 +17,7 @@ var (
 )
 
 var (
-	validHeaderNameRegex = regexp.MustCompile(`^[A-Za-z0-9\-_]+$`)
+	validHeaderNameRegex  = regexp.MustCompile(`^[A-Za-z0-9\-_]+$`)
 	validBearerTokenRegex = regexp.MustCompile(`^[A-Za-z0-9\-_.~+/]+=*$`)
 
 	// Hop-by-hop headers per RFC 7230 §6.1
